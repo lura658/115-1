@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a9d8e9">
+  <title>雀躍・麻雀觀察任務</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #254451;
+      --muted: #647d83;
+      --teal: #367f7b;
+      --teal-dark: #286764;
+      --cream: #fffdf6;
+      --coral: #ec9271;
+      --shadow: 0 22px 65px rgba(48, 88, 98, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: #b7deeb;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .sky {
+      position: fixed;
+      z-index: -2;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 18% 82%, rgba(255,255,255,.82) 0 4%, transparent 20%),
+        radial-gradient(ellipse at 84% 73%, rgba(255,255,255,.8) 0 5%, transparent 21%),
+        linear-gradient(180deg, #a9d7e8 0%, #d7eced 62%, #f5e9cf 100%);
+      transition: filter .35s ease, opacity .35s ease;
+    }
+
+    .sky::before, .sky::after {
+      position: absolute;
+      content: "";
+      width: 42vw;
+      height: 13vw;
+      min-width: 300px;
+      min-height: 96px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.48);
+      filter: blur(28px);
+    }
+
+    .sky::before { left: -9vw; bottom: 8%; }
+    .sky::after { right: -9vw; top: 28%; }
+
+    .bird {
+      position: absolute;
+      width: 31px;
+      height: 14px;
+      transform: rotate(-8deg);
+      opacity: .48;
+    }
+
+    .bird::before, .bird::after {
+      position: absolute;
+      top: 3px;
+      width: 18px;
+      height: 8px;
+      content: "";
+      border-top: 2px solid #446c76;
+    }
+
+    .bird::before { left: 0; border-radius: 100% 0 0; transform: rotate(20deg); }
+    .bird::after { right: 0; border-radius: 0 100% 0 0; transform: rotate(-20deg); }
+    .bird-one { top: 18%; left: 17%; transform: scale(1.05) rotate(-8deg); }
+    .bird-two { top: 25%; left: 27%; transform: scale(.7) rotate(4deg); }
+    .bird-three { top: 14%; right: 20%; transform: scale(.9) rotate(-3deg); }
+    .bird-four { top: 32%; right: 14%; transform: scale(.62) rotate(8deg); }
+    .bird-five { top: 43%; left: 10%; transform: scale(.58) rotate(-5deg); }
+
+    .cloud {
+      position: absolute;
+      aspect-ratio: 628 / 480;
+      background: url("cloud.png") center / contain no-repeat;
+      pointer-events: none;
+    }
+    .cloud-one {
+      top: 37%;
+      left: -14vw;
+      width: clamp(240px, 38vw, 440px);
+      background-size: 180% auto;
+      background-position: 76% 78%;
+      opacity: .76;
+    }
+    .cloud-two {
+      top: 11%;
+      right: 1%;
+      width: clamp(170px, 24vw, 290px);
+      background-size: 135% auto;
+      background-position: 76% 17%;
+      transform: scaleX(-1);
+      opacity: .52;
+    }
+
+    body.ar-mode .sky { filter: blur(2px); opacity: .48; }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 32px 22px;
+      animation: rise-in .45s ease both;
+    }
+    .page.active { display: flex; }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .home-page, .gift-page {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .home-content { width: min(100%, 680px); padding: 28px 12px; }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--teal-dark);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .22em;
+    }
+
+    h1, h2, p { margin-top: 0; }
+    .home-title {
+      margin: 0;
+      color: #285768;
+      font-size: clamp(2.6rem, 8vw, 5.2rem);
+      font-weight: 900;
+      letter-spacing: .06em;
+      line-height: 1.12;
+      text-shadow: 0 4px 0 rgba(255,255,255,.42);
+    }
+
+    .home-title span { display: block; color: #df896c; font-size: .54em; letter-spacing: .24em; }
+    .home-copy {
+      max-width: 490px;
+      margin: 23px auto 28px;
+      color: #456875;
+      font-size: clamp(.95rem, 2.7vw, 1.12rem);
+      line-height: 1.9;
+    }
+
+    .primary-button, .secondary-button {
+      min-height: 52px;
+      padding: 13px 30px;
+      border: 0;
+      border-radius: 999px;
+      font-weight: 800;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .primary-button {
+      color: white;
+      background: var(--teal);
+      box-shadow: 0 9px 22px rgba(48, 115, 111, .24);
+    }
+
+    .primary-button:hover { transform: translateY(-2px); background: var(--teal-dark); box-shadow: 0 12px 25px rgba(48, 115, 111, .3); }
+    .secondary-button { color: var(--teal-dark); background: #e7f2ef; }
+    .secondary-button:hover { transform: translateY(-2px); background: #d7eae5; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #edaa78; outline-offset: 3px; }
+
+    .home-note { margin: 22px 0 0; color: #62808a; font-size: .83rem; }
+
+    .ar-page { align-items: center; justify-content: center; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .ar-card {
+      width: min(100%, 880px);
+      padding: clamp(22px, 5vw, 42px);
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 28px;
+      background: rgba(255, 253, 246, .93);
+      box-shadow: var(--shadow);
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .section-heading {
+      margin: 0 0 8px;
+      color: #315d69;
+      font-size: clamp(1.85rem, 5vw, 2.7rem);
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+    .section-copy { margin-bottom: 22px; color: var(--muted); line-height: 1.7; }
+
+    .ar-frame-wrap {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: min(54vh, 430px);
+      min-height: 250px;
+      margin: 0 auto 23px;
+      border: 1px solid rgba(81, 137, 137, .2);
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 75% 30%, rgba(255,255,255,.78), transparent 34%),
+        linear-gradient(145deg, #d6ece6, #b8dce2 62%, #e8dfc7);
+    }
+    .ar-frame-wrap iframe { position: relative; z-index: 1; width: 100%; height: 100%; border: 0; background: transparent; }
+    .ar-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      gap: 9px;
+      padding: 20px;
+      color: #54777b;
+      pointer-events: none;
+    }
+    .ar-placeholder strong { color: #315d69; font-size: 1.1rem; }
+    .ar-placeholder span { font-size: .91rem; line-height: 1.7; }
+    .ar-placeholder .ar-config-error { color: #ad5140; }
+    .ar-placeholder .placeholder-bird { font-size: 2.2rem; }
+    .ar-frame-wrap.has-frame .ar-placeholder { display: none; }
+
+    .quiz-page { justify-content: center; }
+    .quiz-card, .result-card {
+      width: min(100%, 900px);
+      margin: auto;
+      padding: clamp(22px, 5vw, 42px);
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: 26px;
+      background: rgba(255,253,246,.96);
+      box-shadow: var(--shadow);
+    }
+    .quiz-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .quiz-topline .eyebrow { margin-bottom: 8px; }
+    .score-rule { padding: 8px 13px; border-radius: 999px; color: #657f7e; background: #edf4ed; font-size: .84rem; white-space: nowrap; }
+    .quiz-title { margin: 0 0 22px; font-size: clamp(1.55rem, 4vw, 2.15rem); }
+    .question-list { display: grid; gap: 13px; }
+    .question {
+      margin: 0;
+      padding: 16px 18px 13px;
+      border: 1px solid #e6e9dc;
+      border-radius: 16px;
+      background: rgba(255,255,255,.73);
+    }
+    .question legend { width: 100%; padding: 0; font-weight: 800; line-height: 1.6; }
+    .question-number { display: inline-grid; width: 27px; height: 27px; margin-right: 7px; place-items: center; border-radius: 50%; color: white; background: #86aaa0; font-size: .78rem; }
+    .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 12px; margin-top: 10px; }
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-height: 39px;
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      color: #536d72;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+    .option:hover { border-color: #d5e6db; background: #f5f8f2; }
+    .option input { flex: 0 0 auto; margin: 3px 0 0; accent-color: var(--teal); }
+    .quiz-actions { display: flex; justify-content: center; margin-top: 24px; }
+    .form-error { min-height: 1.4em; margin: 12px 0 0; color: #ad5140; text-align: center; }
+
+    .result-card { max-width: 850px; }
+    .result-header { text-align: center; }
+    .result-score {
+      display: grid;
+      width: 124px;
+      height: 124px;
+      margin: 15px auto 16px;
+      place-content: center;
+      border: 8px solid #e5eee1;
+      border-radius: 50%;
+      color: #347b70;
+      background: #f7f8e9;
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .result-score small { margin-top: 5px; font-size: .77rem; font-weight: 700; }
+    .result-message { margin-bottom: 22px; color: var(--muted); }
+    .review-list { display: grid; gap: 9px; }
+    .review-item { padding: 13px 15px; border-radius: 13px; background: #f3f5ec; }
+    .review-item.correct { border-left: 4px solid #66a681; }
+    .review-item.incorrect { border-left: 4px solid #e39378; }
+    .review-title { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 5px; font-weight: 800; line-height: 1.5; }
+    .review-status { flex: 0 0 auto; color: #46856a; font-size: .86rem; }
+    .incorrect .review-status { color: #b05d48; }
+    .review-answer, .review-explanation { margin: 3px 0 0; color: #677c7b; font-size: .9rem; line-height: 1.65; }
+    .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 25px; }
+
+    .gift-card {
+      width: min(100%, 620px);
+      padding: clamp(25px, 6vw, 48px);
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 28px;
+      background: rgba(255,253,246,.94);
+      box-shadow: var(--shadow);
+    }
+    .gift-card h1 { margin-bottom: 8px; font-size: clamp(2rem, 6vw, 3rem); color: #315d69; }
+    .gift-species { margin-bottom: 20px; color: var(--teal); font-weight: 800; letter-spacing: .1em; }
+    .gift-image-frame {
+      display: grid;
+      min-height: 260px;
+      overflow: hidden;
+      place-items: center;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #e1f0e5, #f8e8ce);
+    }
+    .gift-image-frame img { display: none; width: 100%; max-height: 420px; object-fit: cover; }
+    .gift-image-frame.has-image img { display: block; }
+    .gift-fallback { padding: 25px; color: #5f7c78; }
+    .gift-fallback .gift-emoji { display: block; margin-bottom: 10px; font-size: 4rem; }
+    .gift-fallback p { max-width: 370px; margin: 0; line-height: 1.8; }
+    .gift-image-frame.has-image .gift-fallback { display: none; }
+    .gift-page .primary-button { margin-top: 22px; }
+
+    @media (max-width: 600px) {
+      .page { padding: 18px 13px; }
+      .cloud-one { top: 49%; left: -76%; width: min(88vw, 380px); opacity: .58; }
+      .cloud-two { top: 4%; right: -40%; width: min(60vw, 240px); opacity: .42; }
+      .ar-frame-wrap { height: 48vh; min-height: 250px; }
+      .options { grid-template-columns: 1fr; gap: 4px; }
+      .question { padding: 14px 13px 10px; }
+      .quiz-topline { align-items: flex-start; flex-direction: column; gap: 2px; }
+      .review-title { flex-direction: column; gap: 2px; }
+      .result-actions { flex-direction: column; }
+      .result-actions button { width: 100%; }
+      .gift-image-frame { min-height: 220px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="cloud cloud-one"></span><span class="cloud cloud-two"></span>
+    <span class="bird bird-one"></span><span class="bird bird-two"></span>
+    <span class="bird bird-three"></span><span class="bird bird-four"></span><span class="bird bird-five"></span>
+  </div>
+
+  <main>
+    <section class="page home-page active" id="homePage" aria-labelledby="homeTitle">
+      <div class="home-content">
+        <p class="eyebrow">A LITTLE BIRD-WATCHING ADVENTURE</p>
+        <h1 class="home-title" id="homeTitle"><span>雀躍・小小觀察家</span>麻雀觀察任務</h1>
+        <p class="home-copy">透過觀察 AR 來認識鳥類並回答問題即可通關獲得小禮物</p>
+        <button class="primary-button" type="button" data-go="arPage">進入 AR <span aria-hidden="true">→</span></button>
+        <p class="home-note">準備好和麻雀朋友打聲招呼了嗎？</p>
+      </div>
+    </section>
+
+    <section class="page ar-page" id="arPage" aria-labelledby="arHeading">
+      <div class="ar-card">
+        <p class="eyebrow">LOOK CLOSER, LITTLE EXPLORER</p>
+        <h1 class="section-heading" id="arHeading">觀察鳥類</h1>
+        <p class="section-copy">點擊鳥類各部位，認識麻雀小知識</p>
+        <div class="ar-frame-wrap" id="arFrameWrap">
+          <div class="ar-placeholder">
+            <span class="placeholder-bird" aria-hidden="true">🐦</span>
+            <strong>AR 鳥類觀察區</strong>
+            <span id="arPlaceholderText">互動觀察畫面預留區</span>
+          </div>
+          <iframe id="arFrame" title="互動式 AR 鳥類觀察畫面" allow="camera; microphone; geolocation; accelerometer; gyroscope; magnetometer; fullscreen"></iframe>
+        </div>
+        <button class="primary-button" type="button" data-go="quizPage">進入答題</button>
+      </div>
+    </section>
+
+    <section class="page quiz-page" id="quizPage" aria-labelledby="quizHeading">
+      <form class="quiz-card" id="quizForm">
+        <div class="quiz-topline">
+          <p class="eyebrow">SPARROW QUIZ · 觀察小測驗</p>
+          <span class="score-rule">每題 10 分・答對 7 題通關</span>
+        </div>
+        <h1 class="quiz-title" id="quizHeading">準備好回答麻雀小知識了嗎？</h1>
+        <div class="question-list" id="questionList"></div>
+        <p class="form-error" id="quizError" role="status" aria-live="polite"></p>
+        <div class="quiz-actions"><button class="primary-button" type="submit">送出作答</button></div>
+      </form>
+    </section>
+
+    <section class="page result-page" id="resultPage" aria-labelledby="resultHeading">
+      <div class="result-card">
+        <div class="result-header">
+          <p class="eyebrow">YOUR FIELD NOTES</p>
+          <h1 class="section-heading" id="resultHeading">答題結果</h1>
+          <div class="result-score" id="scoreValue" aria-live="polite"></div>
+          <p class="result-message" id="resultMessage"></p>
+        </div>
+        <div class="review-list" id="reviewList" aria-label="每題作答結果與解答"></div>
+        <div class="result-actions" id="resultActions"></div>
+      </div>
+    </section>
+
+    <section class="page gift-page" id="giftPage" aria-labelledby="giftHeading">
+      <div class="gift-card">
+        <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
+        <h1 id="giftHeading">盲盒開啟！</h1>
+        <p class="gift-species" id="giftSpecies"></p>
+        <div class="gift-image-frame" id="giftImageFrame">
+          <img id="giftImage" alt="">
+          <div class="gift-fallback">
+            <span class="gift-emoji" aria-hidden="true">🎁</span>
+            <p id="giftFallbackText"></p>
+          </div>
+        </div>
+        <button class="primary-button" type="button" data-go="homePage">回到首頁</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Paste the AR page URL here. Keep empty to show the AR placeholder.
+    const AR_URL = "";
+
+    // Add each Tamkang campus species and its image URL here.
+    const SPECIES_GIFTS = [
+      // { name: "物種名稱", imageUrl: "https://example.com/species.jpg" },
+    ];
+
+    const questions = [
+      {
+        text: "麻雀最常用什麼部位啄食種子？",
+        options: ["鳥喙", "翅膀", "尾巴", "腳爪"],
+        answer: 0,
+        explanation: "麻雀用短而結實的鳥喙啄取種子，也會用它整理羽毛。"
+      },
+      {
+        text: "麻雀用什麼部位飛行？",
+        options: ["鳥喙", "翅膀", "胸部", "尾巴"],
+        answer: 1,
+        explanation: "翅膀是飛行的主要動力來源，尾羽則能協助轉向與保持平衡。"
+      },
+      {
+        text: "麻雀身上的羽毛有什麼重要功能？",
+        options: ["幫助消化食物", "保暖並協助飛行", "代替鳥喙喝水", "製造聲音"],
+        answer: 1,
+        explanation: "羽毛能保暖、保護身體，也幫助鳥類飛行。"
+      },
+      {
+        text: "麻雀主要用什麼部位站在樹枝上？",
+        options: ["腳爪", "翅膀", "鳥喙", "耳朵"],
+        answer: 0,
+        explanation: "麻雀用腳和腳趾抓握枝條，穩穩地停在上面。"
+      },
+      {
+        text: "麻雀的尾巴在飛行時有什麼幫助？",
+        options: ["咀嚼食物", "協助轉向與保持平衡", "聽見聲音", "保護鳥喙"],
+        answer: 1,
+        explanation: "尾羽像小小的方向舵，能協助麻雀調整方向和保持平衡。"
+      },
+      {
+        text: "麻雀通常在哪裡築巢？",
+        options: ["只在水裡", "屋簷、樹洞等隱蔽處", "沙灘正中央", "深海洞穴"],
+        answer: 1,
+        explanation: "麻雀常在屋簷縫隙、樹洞等安全又隱蔽的地方築巢。"
+      },
+      {
+        text: "麻雀主要吃哪些食物？",
+        options: ["種子和小昆蟲", "大型魚類", "樹葉和石頭", "只喝花蜜"],
+        answer: 0,
+        explanation: "麻雀會吃各種種子，也會捕食小昆蟲；雛鳥尤其需要昆蟲提供營養。"
+      },
+      {
+        text: "麻雀的眼睛位於頭部，能幫助牠做什麼？",
+        options: ["尋找食物並留意周遭", "替翅膀保暖", "呼吸水分", "發出叫聲"],
+        answer: 0,
+        explanation: "視覺幫助麻雀尋找食物，也讓牠注意附近的環境與危險。"
+      },
+      {
+        text: "麻雀用什麼方式和同伴溝通？",
+        options: ["叫聲和動作", "改變羽毛顏色", "敲打樹幹", "在水裡吐泡泡"],
+        answer: 0,
+        explanation: "麻雀會用叫聲與身體動作和同伴保持聯繫。"
+      },
+      {
+        text: "觀察野生麻雀時，哪一種做法比較友善？",
+        options: ["保持距離、安靜觀察", "追著牠跑", "抓起來摸摸看", "大聲播放鳥叫聲"],
+        answer: 0,
+        explanation: "保持距離、降低音量，不捕捉或驚擾野鳥，才能安全友善地觀察。"
+      }
+    ];
+
+    const pages = Array.from(document.querySelectorAll(".page"));
+    const arFrame = document.getElementById("arFrame");
+    const arFrameWrap = document.getElementById("arFrameWrap");
+    const arPlaceholderText = document.getElementById("arPlaceholderText");
+    let lastScore = 0;
+
+    function showPage(pageId) {
+      pages.forEach((page) => page.classList.toggle("active", page.id === pageId));
+      document.body.classList.toggle("ar-mode", pageId === "arPage");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const activePage = document.getElementById(pageId);
+      const heading = activePage && activePage.querySelector("h1");
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+      }
+    }
+
+    document.querySelectorAll("[data-go]").forEach((button) => {
+      button.addEventListener("click", () => showPage(button.dataset.go));
+    });
+
+    function renderQuestions() {
+      const list = document.getElementById("questionList");
+      list.innerHTML = questions.map((question, questionIndex) => `
+        <fieldset class="question">
+          <legend><span class="question-number">${questionIndex + 1}</span>${question.text}</legend>
+          <div class="options">
+            ${question.options.map((option, optionIndex) => `
+              <label class="option">
+                <input type="radio" name="question-${questionIndex}" value="${optionIndex}">
+                <span>${option}</span>
+              </label>
+            `).join("")}
+          </div>
+        </fieldset>
+      `).join("");
+    }
+
+    function loadConfiguredAr() {
+      if (!AR_URL.trim()) {
+        arPlaceholderText.textContent = "請在程式碼中的 AR_URL 設定網址，完成後此處會顯示互動畫面。";
+        return;
+      }
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(AR_URL.trim());
+      } catch {
+        arPlaceholderText.textContent = "AR 網址格式不正確，請檢查程式碼中的 AR_URL 設定。";
+        arPlaceholderText.classList.add("ar-config-error");
+        return;
+      }
+      if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") {
+        arPlaceholderText.textContent = "AR 網址需使用 http 或 https，請檢查 AR_URL 設定。";
+        arPlaceholderText.classList.add("ar-config-error");
+        return;
+      }
+
+      arFrame.src = parsedUrl.href;
+      arFrameWrap.classList.add("has-frame");
+    }
+
+    function renderResults(answers) {
+      const correctCount = answers.filter((answer, index) => answer === questions[index].answer).length;
+      lastScore = correctCount * 10;
+      document.getElementById("scoreValue").innerHTML = `${lastScore}<small>／100 分</small>`;
+      document.getElementById("resultMessage").textContent = lastScore >= 70
+        ? "太棒了！你已經是麻雀觀察小達人，可以領取小禮物囉！"
+        : "再多認識一點麻雀知識，就能獲得小禮物。看看解析再挑戰一次吧！";
+
+      document.getElementById("reviewList").innerHTML = questions.map((question, index) => {
+        const isCorrect = answers[index] === question.answer;
+        const yourAnswer = answers[index] === null ? "未作答" : question.options[answers[index]];
+        return `
+          <article class="review-item ${isCorrect ? "correct" : "incorrect"}">
+            <div class="review-title">
+              <span>${index + 1}. ${question.text}</span>
+              <span class="review-status">${isCorrect ? "答對 +10 分" : "答錯 +0 分"}</span>
+            </div>
+            <p class="review-answer">你的答案：${yourAnswer}｜正確答案：${question.options[question.answer]}</p>
+            <p class="review-explanation">${question.explanation}</p>
+          </article>
+        `;
+      }).join("");
+
+      const actions = document.getElementById("resultActions");
+      actions.innerHTML = "";
+      if (lastScore >= 70) {
+        const giftButton = document.createElement("button");
+        giftButton.className = "primary-button";
+        giftButton.type = "button";
+        giftButton.textContent = "開啟盲盒";
+        giftButton.addEventListener("click", openGift);
+        actions.appendChild(giftButton);
+      } else {
+        const retryButton = document.createElement("button");
+        retryButton.className = "primary-button";
+        retryButton.type = "button";
+        retryButton.textContent = "再來一次";
+        retryButton.addEventListener("click", () => {
+          document.getElementById("quizForm").reset();
+          document.getElementById("quizError").textContent = "";
+          showPage("quizPage");
+        });
+        actions.appendChild(retryButton);
+      }
+      showPage("resultPage");
+    }
+
+    document.getElementById("quizForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const answers = questions.map((question, index) => {
+        const selected = event.currentTarget.querySelector(`input[name="question-${index}"]:checked`);
+        return selected ? Number(selected.value) : null;
+      });
+      const unanswered = answers.findIndex((answer) => answer === null);
+      if (unanswered !== -1) {
+        document.getElementById("quizError").textContent = `還有題目尚未作答，請完成第 ${unanswered + 1} 題。`;
+        const firstUnanswered = event.currentTarget.querySelector(`input[name="question-${unanswered}"]`);
+        firstUnanswered.focus();
+        return;
+      }
+      document.getElementById("quizError").textContent = "";
+      renderResults(answers);
+    });
+
+    function openGift() {
+      if (lastScore < 70) return;
+      const availableGifts = SPECIES_GIFTS.filter((gift) => gift.name.trim());
+      const giftImage = document.getElementById("giftImage");
+      const frame = document.getElementById("giftImageFrame");
+      const fallbackText = document.getElementById("giftFallbackText");
+      frame.classList.remove("has-image");
+      giftImage.removeAttribute("src");
+      if (availableGifts.length === 0) {
+        document.getElementById("giftSpecies").textContent = "淡江校園物種";
+        fallbackText.textContent = "請先在程式碼中的 SPECIES_GIFTS 加入物種名稱與圖片網址，再開啟盲盒。";
+        showPage("giftPage");
+        return;
+      }
+
+      const gift = availableGifts[Math.floor(Math.random() * availableGifts.length)];
+      document.getElementById("giftSpecies").textContent = `你抽到的淡江校園物種：${gift.name}`;
+      fallbackText.textContent = `恭喜抽中「${gift.name}」！請在程式碼中的 SPECIES_GIFTS 填入這個物種的圖片網址。`;
+      giftImage.alt = `${gift.name}圖片`;
+      if (gift.imageUrl.trim()) {
+        giftImage.onload = () => frame.classList.add("has-image");
+        giftImage.onerror = () => {
+          frame.classList.remove("has-image");
+          fallbackText.textContent = `「${gift.name}」圖片載入失敗，請檢查 SPECIES_GIFTS 中的圖片網址。`;
+        };
+        giftImage.src = gift.imageUrl.trim();
+      }
+      showPage("giftPage");
+    }
+
+    loadConfiguredAr();
+    renderQuestions();
+  </script>
+</body>
+</html>
