@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#a9d8e9">
-  <title>雀躍・麻雀觀察任務</title>
+  <meta name="theme-color" content="#005AB5">
+  <title>關卡三：天空生態 —— 海事博物館的海岸連結</title>
   <style>
     :root {
-      color-scheme: light;
-      --ink: #254451;
-      --muted: #647d83;
-      --teal: #367f7b;
-      --teal-dark: #286764;
-      --cream: #fffdf6;
-      --coral: #ec9271;
-      --shadow: 0 22px 65px rgba(48, 88, 98, 0.18);
+      color-scheme: dark;
+      --ink: #f5f8ff;
+      --muted: #d7e8ff;
+      --teal: #005AB5;
+      --teal-dark: #000000;
+      --cream: #000000;
+      --coral: #005AB5;
+      --shadow: 0 22px 65px rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; }
@@ -25,7 +25,7 @@
       margin: 0;
       color: var(--ink);
       font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
-      background: #b7deeb;
+      background: #000000;
     }
 
     button, input { font: inherit; }
@@ -36,10 +36,7 @@
       z-index: -2;
       inset: 0;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse at 18% 82%, rgba(255,255,255,.82) 0 4%, transparent 20%),
-        radial-gradient(ellipse at 84% 73%, rgba(255,255,255,.8) 0 5%, transparent 21%),
-        linear-gradient(180deg, #a9d7e8 0%, #d7eced 62%, #f5e9cf 100%);
+      background: linear-gradient(145deg, #000000 0%, #000000 38%, #005AB5 100%);
       transition: filter .35s ease, opacity .35s ease;
     }
 
@@ -51,7 +48,7 @@
       min-width: 300px;
       min-height: 96px;
       border-radius: 50%;
-      background: rgba(255,255,255,.48);
+      background: rgba(0,90,181,.35);
       filter: blur(28px);
     }
 
@@ -72,7 +69,7 @@
       width: 18px;
       height: 8px;
       content: "";
-      border-top: 2px solid #446c76;
+      border-top: 2px solid #005AB5;
     }
 
     .bird::before { left: 0; border-radius: 100% 0 0; transform: rotate(20deg); }
@@ -84,6 +81,7 @@
     .bird-five { top: 43%; left: 10%; transform: scale(.58) rotate(-5deg); }
 
     .cloud {
+      display: none;
       position: absolute;
       aspect-ratio: 628 / 480;
       background: url("cloud.png") center / contain no-repeat;
@@ -132,7 +130,7 @@
     .home-content { width: min(100%, 680px); padding: 28px 12px; }
     .eyebrow {
       margin: 0 0 12px;
-      color: var(--teal-dark);
+      color: #d7e8ff;
       font-size: .82rem;
       font-weight: 800;
       letter-spacing: .22em;
@@ -141,19 +139,19 @@
     h1, h2, p { margin-top: 0; }
     .home-title {
       margin: 0;
-      color: #285768;
-      font-size: clamp(2.6rem, 8vw, 5.2rem);
+      color: #ffffff;
+      font-size: clamp(1.7rem, 5vw, 3rem);
       font-weight: 900;
       letter-spacing: .06em;
       line-height: 1.12;
-      text-shadow: 0 4px 0 rgba(255,255,255,.42);
+      text-shadow: 0 4px 0 rgba(0,0,0,.35);
     }
 
-    .home-title span { display: block; color: #df896c; font-size: .54em; letter-spacing: .24em; }
+    .home-title span { display: block; color: #ffffff; font-size: .78em; letter-spacing: .08em; }
     .home-copy {
       max-width: 490px;
       margin: 23px auto 28px;
-      color: #456875;
+      color: #f5f8ff;
       font-size: clamp(.95rem, 2.7vw, 1.12rem);
       line-height: 1.9;
     }
@@ -170,15 +168,15 @@
     .primary-button {
       color: white;
       background: var(--teal);
-      box-shadow: 0 9px 22px rgba(48, 115, 111, .24);
+      box-shadow: 0 9px 22px rgba(0, 90, 181, .24);
     }
 
-    .primary-button:hover { transform: translateY(-2px); background: var(--teal-dark); box-shadow: 0 12px 25px rgba(48, 115, 111, .3); }
-    .secondary-button { color: var(--teal-dark); background: #e7f2ef; }
-    .secondary-button:hover { transform: translateY(-2px); background: #d7eae5; }
-    button:focus-visible, input:focus-visible { outline: 3px solid #edaa78; outline-offset: 3px; }
+    .primary-button:hover { transform: translateY(-2px); background: var(--teal-dark); box-shadow: 0 12px 25px rgba(0, 90, 181, .3); }
+    .secondary-button { color: #ffffff; background: var(--teal); }
+    .secondary-button:hover { transform: translateY(-2px); background: var(--teal-dark); }
+    button:focus-visible, input:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
 
-    .home-note { margin: 22px 0 0; color: #62808a; font-size: .83rem; }
+    .home-note { margin: 22px 0 0; color: #d7e8ff; font-size: .83rem; }
 
     .ar-page { align-items: center; justify-content: center; }
     .visually-hidden {
@@ -196,9 +194,9 @@
     .ar-card {
       width: min(100%, 880px);
       padding: clamp(22px, 5vw, 42px);
-      border: 1px solid rgba(255,255,255,.8);
+      border: 1px solid rgba(0,90,181,.8);
       border-radius: 28px;
-      background: rgba(255, 253, 246, .93);
+      background: #000000;
       box-shadow: var(--shadow);
       text-align: center;
       backdrop-filter: blur(10px);
@@ -206,7 +204,7 @@
 
     .section-heading {
       margin: 0 0 8px;
-      color: #315d69;
+      color: #ffffff;
       font-size: clamp(1.85rem, 5vw, 2.7rem);
       font-weight: 900;
       letter-spacing: .08em;
@@ -215,59 +213,55 @@
 
     .ar-frame-wrap {
       position: relative;
-      overflow: hidden;
       width: 100%;
-      height: min(54vh, 430px);
-      min-height: 250px;
       margin: 0 auto 23px;
-      border: 1px solid rgba(81, 137, 137, .2);
+      border: 1px solid #005AB5;
       border-radius: 18px;
-      background:
-        radial-gradient(ellipse at 75% 30%, rgba(255,255,255,.78), transparent 34%),
-        linear-gradient(145deg, #d6ece6, #b8dce2 62%, #e8dfc7);
+      background: #000000;
     }
-    .ar-frame-wrap iframe { position: relative; z-index: 1; width: 100%; height: 100%; border: 0; background: transparent; }
-    .ar-placeholder {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-content: center;
-      gap: 9px;
-      padding: 20px;
-      color: #54777b;
-      pointer-events: none;
-    }
-    .ar-placeholder strong { color: #315d69; font-size: 1.1rem; }
-    .ar-placeholder span { font-size: .91rem; line-height: 1.7; }
-    .ar-placeholder .ar-config-error { color: #ad5140; }
-    .ar-placeholder .placeholder-bird { font-size: 2.2rem; }
-    .ar-frame-wrap.has-frame .ar-placeholder { display: none; }
+    .ar-frame-wrap iframe { display: block; width: 100%; height: 100vh; border: 0; background: transparent; }
 
     .quiz-page { justify-content: center; }
     .quiz-card, .result-card {
       width: min(100%, 900px);
       margin: auto;
       padding: clamp(22px, 5vw, 42px);
-      border: 1px solid rgba(255,255,255,.85);
+      border: 1px solid #005AB5;
       border-radius: 26px;
-      background: rgba(255,253,246,.96);
+      background: #000000;
       box-shadow: var(--shadow);
     }
     .quiz-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .quiz-topline .eyebrow { margin-bottom: 8px; }
-    .score-rule { padding: 8px 13px; border-radius: 999px; color: #657f7e; background: #edf4ed; font-size: .84rem; white-space: nowrap; }
+    .score-rule { padding: 8px 13px; border-radius: 999px; color: #ffffff; background: #005AB5; font-size: .84rem; white-space: nowrap; }
     .quiz-title { margin: 0 0 22px; font-size: clamp(1.55rem, 4vw, 2.15rem); }
     .question-list { display: grid; gap: 13px; }
     .question {
+      min-width: 0;
       margin: 0;
-      padding: 16px 18px 13px;
-      border: 1px solid #e6e9dc;
-      border-radius: 16px;
-      background: rgba(255,255,255,.73);
+      padding: 0;
+      border: 0;
     }
-    .question legend { width: 100%; padding: 0; font-weight: 800; line-height: 1.6; }
-    .question-number { display: inline-grid; width: 27px; height: 27px; margin-right: 7px; place-items: center; border-radius: 50%; color: white; background: #86aaa0; font-size: .78rem; }
-    .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 12px; margin-top: 10px; }
+    .question legend {
+      display: block;
+      width: 100%;
+      margin-bottom: 8px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.42)), #005AB5;
+      font-weight: 800;
+      line-height: 1.6;
+    }
+    .question-number { display: inline-grid; width: 27px; height: 27px; margin-right: 7px; place-items: center; border-radius: 50%; color: white; background: #000000; font-size: .78rem; }
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 12px;
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 14px;
+      background: #005AB5;
+    }
     .option {
       display: flex;
       align-items: flex-start;
@@ -276,14 +270,15 @@
       padding: 8px 10px;
       border: 1px solid transparent;
       border-radius: 10px;
-      color: #536d72;
+      background: transparent;
+      color: #ffffff;
       cursor: pointer;
       line-height: 1.45;
     }
-    .option:hover { border-color: #d5e6db; background: #f5f8f2; }
+    .option:hover { border-color: transparent; background: transparent; text-decoration: underline; }
     .option input { flex: 0 0 auto; margin: 3px 0 0; accent-color: var(--teal); }
     .quiz-actions { display: flex; justify-content: center; margin-top: 24px; }
-    .form-error { min-height: 1.4em; margin: 12px 0 0; color: #ad5140; text-align: center; }
+    .form-error { min-height: 1.4em; margin: 12px 0 0; color: #ffffff; text-align: center; }
 
     .result-card { max-width: 850px; }
     .result-header { text-align: center; }
@@ -293,10 +288,10 @@
       height: 124px;
       margin: 15px auto 16px;
       place-content: center;
-      border: 8px solid #e5eee1;
+      border: 8px solid #005AB5;
       border-radius: 50%;
-      color: #347b70;
-      background: #f7f8e9;
+      color: #ffffff;
+      background: #000000;
       font-size: 2.2rem;
       font-weight: 900;
       line-height: 1;
@@ -304,24 +299,24 @@
     .result-score small { margin-top: 5px; font-size: .77rem; font-weight: 700; }
     .result-message { margin-bottom: 22px; color: var(--muted); }
     .review-list { display: grid; gap: 9px; }
-    .review-item { padding: 13px 15px; border-radius: 13px; background: #f3f5ec; }
-    .review-item.correct { border-left: 4px solid #66a681; }
-    .review-item.incorrect { border-left: 4px solid #e39378; }
+    .review-item { padding: 13px 15px; border-radius: 13px; background: #005AB5; }
+    .review-item.correct { border-left: 4px solid #005AB5; }
+    .review-item.incorrect { border-left: 4px solid #000000; }
     .review-title { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 5px; font-weight: 800; line-height: 1.5; }
-    .review-status { flex: 0 0 auto; color: #46856a; font-size: .86rem; }
-    .incorrect .review-status { color: #b05d48; }
-    .review-answer, .review-explanation { margin: 3px 0 0; color: #677c7b; font-size: .9rem; line-height: 1.65; }
+    .review-status { flex: 0 0 auto; color: #ffffff; font-size: .86rem; }
+    .incorrect .review-status { color: #ffffff; }
+    .review-answer, .review-explanation { margin: 3px 0 0; color: #eaf4ff; font-size: .9rem; line-height: 1.65; }
     .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 25px; }
 
     .gift-card {
       width: min(100%, 620px);
       padding: clamp(25px, 6vw, 48px);
-      border: 1px solid rgba(255,255,255,.8);
+      border: 1px solid #005AB5;
       border-radius: 28px;
-      background: rgba(255,253,246,.94);
+      background: #000000;
       box-shadow: var(--shadow);
     }
-    .gift-card h1 { margin-bottom: 8px; font-size: clamp(2rem, 6vw, 3rem); color: #315d69; }
+    .gift-card h1 { margin-bottom: 8px; font-size: clamp(2rem, 6vw, 3rem); color: #ffffff; }
     .gift-species { margin-bottom: 20px; color: var(--teal); font-weight: 800; letter-spacing: .1em; }
     .gift-image-frame {
       display: grid;
@@ -329,11 +324,11 @@
       overflow: hidden;
       place-items: center;
       border-radius: 20px;
-      background: linear-gradient(145deg, #e1f0e5, #f8e8ce);
+      background: linear-gradient(145deg, #000000, #005AB5);
     }
     .gift-image-frame img { display: none; width: 100%; max-height: 420px; object-fit: cover; }
     .gift-image-frame.has-image img { display: block; }
-    .gift-fallback { padding: 25px; color: #5f7c78; }
+    .gift-fallback { padding: 25px; color: #ffffff; }
     .gift-fallback .gift-emoji { display: block; margin-bottom: 10px; font-size: 4rem; }
     .gift-fallback p { max-width: 370px; margin: 0; line-height: 1.8; }
     .gift-image-frame.has-image .gift-fallback { display: none; }
@@ -343,7 +338,6 @@
       .page { padding: 18px 13px; }
       .cloud-one { top: 49%; left: -76%; width: min(88vw, 380px); opacity: .58; }
       .cloud-two { top: 4%; right: -40%; width: min(60vw, 240px); opacity: .42; }
-      .ar-frame-wrap { height: 48vh; min-height: 250px; }
       .options { grid-template-columns: 1fr; gap: 4px; }
       .question { padding: 14px 13px 10px; }
       .quiz-topline { align-items: flex-start; flex-direction: column; gap: 2px; }
@@ -368,26 +362,29 @@
   <main>
     <section class="page home-page active" id="homePage" aria-labelledby="homeTitle">
       <div class="home-content">
-        <p class="eyebrow">A LITTLE BIRD-WATCHING ADVENTURE</p>
-        <h1 class="home-title" id="homeTitle"><span>雀躍・小小觀察家</span>麻雀觀察任務</h1>
-        <p class="home-copy">透過觀察 AR 來認識鳥類並回答問題即可通關獲得小禮物</p>
+        <p class="eyebrow">LEVEL 03 · COASTAL ECOLOGY</p>
+        <h1 class="home-title" id="homeTitle"><span>關卡三：天空生態</span>—— 海事博物館的海岸連結</h1>
+        <p class="home-copy">透過 AR 探索海事博物館與海岸生態的連結，完成觀察任務。</p>
         <button class="primary-button" type="button" data-go="arPage">進入 AR <span aria-hidden="true">→</span></button>
-        <p class="home-note">準備好和麻雀朋友打聲招呼了嗎？</p>
+        <p class="home-note">準備好展開海岸生態探索了嗎？</p>
       </div>
     </section>
 
     <section class="page ar-page" id="arPage" aria-labelledby="arHeading">
       <div class="ar-card">
-        <p class="eyebrow">LOOK CLOSER, LITTLE EXPLORER</p>
-        <h1 class="section-heading" id="arHeading">觀察鳥類</h1>
-        <p class="section-copy">點擊鳥類各部位，認識麻雀小知識</p>
+        <p class="eyebrow">COASTAL CONNECTIONS · AR EXPLORATION</p>
+        <h1 class="section-heading" id="arHeading">天空生態 AR 探索</h1>
+        <p class="section-copy">透過 AR 探索天空生態與海岸環境的連結</p>
         <div class="ar-frame-wrap" id="arFrameWrap">
-          <div class="ar-placeholder">
-            <span class="placeholder-bird" aria-hidden="true">🐦</span>
-            <strong>AR 鳥類觀察區</strong>
-            <span id="arPlaceholderText">互動觀察畫面預留區</span>
-          </div>
-          <iframe id="arFrame" title="互動式 AR 鳥類觀察畫面" allow="camera; microphone; geolocation; accelerometer; gyroscope; magnetometer; fullscreen"></iframe>
+          <iframe src="https://mywebar.com/pi/1025564"
+            title="關卡三天空生態 AR 體驗"
+            frameborder="0"
+            scrolling="yes"
+            seamless="seamless"
+            style="display:block; width:100%; height:100vh;"
+            allow="camera;gyroscope;accelerometer;
+            magnetometer;xr-spatial-tracking;microphone;">
+          </iframe>
         </div>
         <button class="primary-button" type="button" data-go="quizPage">進入答題</button>
       </div>
@@ -437,9 +434,6 @@
   </main>
 
   <script>
-    // Paste the AR page URL here. Keep empty to show the AR placeholder.
-    const AR_URL = "";
-
     // Add each Tamkang campus species and its image URL here.
     const SPECIES_GIFTS = [
       // { name: "物種名稱", imageUrl: "https://example.com/species.jpg" },
@@ -509,9 +503,6 @@
     ];
 
     const pages = Array.from(document.querySelectorAll(".page"));
-    const arFrame = document.getElementById("arFrame");
-    const arFrameWrap = document.getElementById("arFrameWrap");
-    const arPlaceholderText = document.getElementById("arPlaceholderText");
     let lastScore = 0;
 
     function showPage(pageId) {
@@ -545,29 +536,6 @@
           </div>
         </fieldset>
       `).join("");
-    }
-
-    function loadConfiguredAr() {
-      if (!AR_URL.trim()) {
-        arPlaceholderText.textContent = "請在程式碼中的 AR_URL 設定網址，完成後此處會顯示互動畫面。";
-        return;
-      }
-      let parsedUrl;
-      try {
-        parsedUrl = new URL(AR_URL.trim());
-      } catch {
-        arPlaceholderText.textContent = "AR 網址格式不正確，請檢查程式碼中的 AR_URL 設定。";
-        arPlaceholderText.classList.add("ar-config-error");
-        return;
-      }
-      if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") {
-        arPlaceholderText.textContent = "AR 網址需使用 http 或 https，請檢查 AR_URL 設定。";
-        arPlaceholderText.classList.add("ar-config-error");
-        return;
-      }
-
-      arFrame.src = parsedUrl.href;
-      arFrameWrap.classList.add("has-frame");
     }
 
     function renderResults(answers) {
@@ -664,7 +632,6 @@
       showPage("giftPage");
     }
 
-    loadConfiguredAr();
     renderQuestions();
   </script>
 </body>
