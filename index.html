@@ -239,44 +239,70 @@
     .question {
       min-width: 0;
       margin: 0;
-      padding: 0;
-      border: 0;
+      padding: clamp(16px, 3vw, 24px);
+      border: 1px solid rgba(0, 90, 181, .9);
+      border-radius: 18px;
+      background: #080808;
     }
     .question legend {
       display: block;
       width: 100%;
       margin-bottom: 8px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.42)), #005AB5;
+      padding: 0;
+      color: #ffffff;
+      font-size: 1.12rem;
       font-weight: 800;
-      line-height: 1.6;
+      line-height: 1.45;
     }
-    .question-number { display: inline-grid; width: 27px; height: 27px; margin-right: 7px; place-items: center; border-radius: 50%; color: white; background: #000000; font-size: .78rem; }
+    .question-instruction { margin: 0 0 12px; color: var(--muted); line-height: 1.65; }
+    .question-prompt { margin: 0 0 16px; color: #ffffff; font-weight: 900; line-height: 1.6; }
+    .question-number { display: inline-grid; width: 29px; height: 29px; margin-right: 8px; place-items: center; border-radius: 50%; color: white; background: #005AB5; font-size: .8rem; }
     .options {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4px 12px;
-      margin-top: 10px;
-      padding: 8px;
-      border-radius: 14px;
-      background: #005AB5;
+      gap: 12px;
     }
     .option {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      min-height: 39px;
-      padding: 8px 10px;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      background: transparent;
+      gap: 10px;
+      min-width: 0;
+      min-height: 58px;
+      padding: 13px;
+      border: 1px solid rgba(0, 90, 181, .8);
+      border-radius: 12px;
+      background: #050505;
       color: #ffffff;
       cursor: pointer;
       line-height: 1.45;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
     }
-    .option:hover { border-color: transparent; background: transparent; text-decoration: underline; }
+    .option:hover { border-color: #ffffff; background: rgba(0, 90, 181, .18); transform: translateY(-1px); }
+    .option:focus-within { outline: 2px solid #ffffff; outline-offset: 2px; }
     .option input { flex: 0 0 auto; margin: 3px 0 0; accent-color: var(--teal); }
+    .option-content { display: block; flex: 1; min-width: 0; }
+    .option-text { display: block; }
+    .option-image {
+      display: block;
+      width: 100%;
+      height: clamp(190px, 27vw, 270px);
+      margin-top: 10px;
+      border-radius: 8px;
+      background: #111111;
+      object-fit: cover;
+    }
+    .nickname-field { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+    .nickname-field label { flex: 0 0 auto; font-weight: 800; }
+    .nickname-field input {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 1px solid rgba(0, 90, 181, .9);
+      border-radius: 10px;
+      color: #ffffff;
+      background: #050505;
+    }
     .quiz-actions { display: flex; justify-content: center; margin-top: 24px; }
     .form-error { min-height: 1.4em; margin: 12px 0 0; color: #ffffff; text-align: center; }
 
@@ -338,13 +364,14 @@
       .page { padding: 18px 13px; }
       .cloud-one { top: 49%; left: -76%; width: min(88vw, 380px); opacity: .58; }
       .cloud-two { top: 4%; right: -40%; width: min(60vw, 240px); opacity: .42; }
-      .options { grid-template-columns: 1fr; gap: 4px; }
-      .question { padding: 14px 13px 10px; }
+      .options { grid-template-columns: 1fr; gap: 9px; }
+      .question { padding: 16px 13px; }
       .quiz-topline { align-items: flex-start; flex-direction: column; gap: 2px; }
       .review-title { flex-direction: column; gap: 2px; }
       .result-actions { flex-direction: column; }
       .result-actions button { width: 100%; }
       .gift-image-frame { min-height: 220px; }
+      .nickname-field { align-items: stretch; flex-direction: column; gap: 7px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -394,10 +421,15 @@
       <form class="quiz-card" id="quizForm">
         <div class="quiz-topline">
           <p class="eyebrow">SPARROW QUIZ · 觀察小測驗</p>
-          <span class="score-rule">每題 10 分・答對 7 題通關</span>
+          <span class="score-rule">每題 25 分・答對 3 題通關</span>
         </div>
         <h1 class="quiz-title" id="quizHeading">準備好回答麻雀小知識了嗎？</h1>
         <div class="question-list" id="questionList"></div>
+        <div class="nickname-field">
+          <label for="nicknameInput">輸入暱稱：</label>
+          <input id="nicknameInput" name="nickname" type="text" maxlength="30"
+            autocomplete="nickname" placeholder="請輸入暱稱" required>
+        </div>
         <p class="form-error" id="quizError" role="status" aria-live="polite"></p>
         <div class="quiz-actions"><button class="primary-button" type="submit">送出作答</button></div>
       </form>
@@ -410,6 +442,7 @@
           <h1 class="section-heading" id="resultHeading">答題結果</h1>
           <div class="result-score" id="scoreValue" aria-live="polite"></div>
           <p class="result-message" id="resultMessage"></p>
+          <p class="form-error" id="recordStatus" role="status" aria-live="polite"></p>
         </div>
         <div class="review-list" id="reviewList" aria-label="每題作答結果與解答"></div>
         <div class="result-actions" id="resultActions"></div>
@@ -439,66 +472,71 @@
       // { name: "物種名稱", imageUrl: "https://example.com/species.jpg" },
     ];
 
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby_ag8Tattl56c0iBoT_UXbAjzIXQQ8OuQKlzFHyyyz3jYzUQ1vscvXesDns2trTF_dFQ/exec";
     const questions = [
       {
-        text: "麻雀最常用什麼部位啄食種子？",
-        options: ["鳥喙", "翅膀", "尾巴", "腳爪"],
-        answer: 0,
-        explanation: "麻雀用短而結實的鳥喙啄取種子，也會用它整理羽毛。"
-      },
-      {
-        text: "麻雀用什麼部位飛行？",
-        options: ["鳥喙", "翅膀", "胸部", "尾巴"],
+        title: "視覺特徵比對（辨識哪一隻是麻雀）",
+        instruction: "【AR 互動引導】請先觀察眼前的 3D 鳥類模型，並閱讀右側的「1. 外觀特徵與辨識」資訊卡，接著從下方四張校園常見鳥類照片中，找出真正的「樹麻雀」！",
+        prompt: "根據 AR 模型的外型與資訊卡線索，下列哪一張照片（或特徵組合）才是台灣最常見的樹麻雀？",
+        options: [
+          {
+            text: "(A) 頭頂呈黑色、後枕部有一大片醒目白色斑塊，常在樹枝間鳴叫的鳥類",
+            image: "white.jpg"
+          },
+          {
+            text: "(B) 頭頂至後頸為栗褐色、白色臉頰中央有明顯黑斑，背部為棕褐色帶黑色縱紋的鳥類",
+            image: "tree.jpg"
+          },
+          {
+            text: "(C) 全身羽色偏黃綠色、眼周有一圈明顯白色眼圈，體型比麻雀更嬌小的鳥類",
+            image: "gree.jpg"
+          },
+          {
+            text: "(D) 體型較大、頸部有黑白相間的珍珠斑點，在地面會雙腳交替跨步走路的鳥類",
+            image: "a.jpg"
+          }
+        ],
         answer: 1,
-        explanation: "翅膀是飛行的主要動力來源，尾羽則能協助轉向與保持平衡。"
+        explanation: "透過「栗褐色頭頂」與「白色臉頰上的黑斑」這兩大招牌特徵，就能在戶外快速把樹麻雀和其他校園常見鳥類區分開來。"
       },
       {
-        text: "麻雀身上的羽毛有什麼重要功能？",
-        options: ["幫助消化食物", "保暖並協助飛行", "代替鳥喙喝水", "製造聲音"],
+        title: "3D 模型細節觀察 × 食性推論",
+        instruction: "【AR 互動引導】請用雙指放大並旋轉 3D 模型，仔細觀察麻雀「嘴巴（鳥喙）」的形狀，再閱讀前方的「3. 食性與生態角色」資訊卡。",
+        prompt: "觀察 3D 模型的鳥喙構造並對照資料，麻雀的嘴巴屬於什麼形狀？這讓牠們在繁殖季與平時的飲食有什麼不同？",
+        options: [
+          "(A) 細長尖銳的針狀喙；平時只喝花蜜，繁殖季改吃草籽",
+          "(B) 扁平寬大的湯匙狀喙；平時濾食水草，繁殖季改吃小魚",
+          "(C) 圓錐形短喙；平時主食草籽與稻穀，繁殖季會大量捕捉毛毛蟲、蝗蟲餵食雛鳥",
+          "(D) 銳利彎曲的鉤狀喙；平時捕食小型哺乳類，繁殖季改吃果實"
+        ],
+        answer: 2,
+        explanation: "圓錐形短喙非常適合啄開堅硬的草籽與穀物外殼；但到了繁殖季，為了讓雛鳥快速長大，親鳥會轉為捕捉高蛋白的昆蟲育雛，同時也幫植物除去了許多害蟲。"
+      },
+      {
+        title: "左側卡片閱讀 × 行為習性應用",
+        instruction: "【AR 互動引導】請移動視角到 3D 模型的左側，閱讀「2. 棲息環境與行為習性」資訊卡，幫校園裡的麻雀行為找出正確原因。",
+        prompt: "在校園操場旁，你看到一隻麻雀正把身體埋進乾燥的沙土裡不斷打滾、拍動翅膀，接著又雙腳併攏「蹦蹦跳跳」地離開。關於這兩個行為的解釋，下列何者正確？",
+        options: [
+          "(A) 在沙土打滾是為了築巢產卵；雙腳跳躍是因為牠們剛學會走路",
+          "(B) 在沙土打滾是透過「沙浴」去除羽毛油脂與寄生蟲；雙腳跳躍是因為後肢肌腱構造較短",
+          "(C) 在沙土打滾是為了降低體溫中暑；雙腳跳躍是因為牠們沒有膝蓋關節",
+          "(D) 在沙土打滾是為了偽裝躲避老鷹；雙腳跳躍是求偶時的特殊舞蹈"
+        ],
         answer: 1,
-        explanation: "羽毛能保暖、保護身體，也幫助鳥類飛行。"
+        explanation: "麻雀會以「沙浴」吸附多餘油脂並清除羽蝨；此外，較短的後肢肌腱讓牠們在地面上常以雙腳併攏跳躍移動，不像鴿子一樣交替跨步。"
       },
       {
-        text: "麻雀主要用什麼部位站在樹枝上？",
-        options: ["腳爪", "翅膀", "鳥喙", "耳朵"],
-        answer: 0,
-        explanation: "麻雀用腳和腳趾抓握枝條，穩穩地停在上面。"
-      },
-      {
-        text: "麻雀的尾巴在飛行時有什麼幫助？",
-        options: ["咀嚼食物", "協助轉向與保持平衡", "聽見聲音", "保護鳥喙"],
-        answer: 1,
-        explanation: "尾羽像小小的方向舵，能協助麻雀調整方向和保持平衡。"
-      },
-      {
-        text: "麻雀通常在哪裡築巢？",
-        options: ["只在水裡", "屋簷、樹洞等隱蔽處", "沙灘正中央", "深海洞穴"],
-        answer: 1,
-        explanation: "麻雀常在屋簷縫隙、樹洞等安全又隱蔽的地方築巢。"
-      },
-      {
-        text: "麻雀主要吃哪些食物？",
-        options: ["種子和小昆蟲", "大型魚類", "樹葉和石頭", "只喝花蜜"],
-        answer: 0,
-        explanation: "麻雀會吃各種種子，也會捕食小昆蟲；雛鳥尤其需要昆蟲提供營養。"
-      },
-      {
-        text: "麻雀的眼睛位於頭部，能幫助牠做什麼？",
-        options: ["尋找食物並留意周遭", "替翅膀保暖", "呼吸水分", "發出叫聲"],
-        answer: 0,
-        explanation: "視覺幫助麻雀尋找食物，也讓牠注意附近的環境與危險。"
-      },
-      {
-        text: "麻雀用什麼方式和同伴溝通？",
-        options: ["叫聲和動作", "改變羽毛顏色", "敲打樹幹", "在水裡吐泡泡"],
-        answer: 0,
-        explanation: "麻雀會用叫聲與身體動作和同伴保持聯繫。"
-      },
-      {
-        text: "觀察野生麻雀時，哪一種做法比較友善？",
-        options: ["保持距離、安靜觀察", "追著牠跑", "抓起來摸摸看", "大聲播放鳥叫聲"],
-        answer: 0,
-        explanation: "保持距離、降低音量，不捕捉或驚擾野鳥，才能安全友善地觀察。"
+        title: "360° 環繞檢視 × 性別辨識挑戰",
+        instruction: "【AR 互動引導】請環繞 3D 模型一圈，從正面、側面到背面完整檢視這隻麻雀的羽色分布，並搭配「1. 外觀特徵與辨識」進行判斷。",
+        prompt: "完整觀察這隻 3D 麻雀模型的羽色後，請問我們該如何判斷眼前這隻模型是「公鳥」還是「母鳥」？",
+        options: [
+          "(A) 頭頂是栗褐色的代表公鳥，頭頂全黑的代表母鳥",
+          "(B) 腹部偏灰白色的代表母鳥，腹部鮮紅色的代表公鳥",
+          "(C) 臉頰有黑斑的是公鳥，沒有黑斑的是母鳥",
+          "(D) 無法從外觀分辨，因為台灣的樹麻雀「雌雄同型」，公母長得一模一樣"
+        ],
+        answer: 3,
+        explanation: "台灣常見的樹麻雀公鳥與母鳥羽色相同，不像歐美的家麻雀有明顯的公母羽色差異，因此單看外表無法區分性別。"
       }
     ];
 
@@ -525,12 +563,17 @@
       const list = document.getElementById("questionList");
       list.innerHTML = questions.map((question, questionIndex) => `
         <fieldset class="question">
-          <legend><span class="question-number">${questionIndex + 1}</span>${question.text}</legend>
+          <legend><span class="question-number">${questionIndex + 1}</span>${question.title}</legend>
+          <p class="question-instruction">${question.instruction}</p>
+          <p class="question-prompt">${question.prompt}</p>
           <div class="options">
             ${question.options.map((option, optionIndex) => `
               <label class="option">
                 <input type="radio" name="question-${questionIndex}" value="${optionIndex}">
-                <span>${option}</span>
+                <span class="option-content">
+                  <span class="option-text">${typeof option === "string" ? option : option.text}</span>
+                  ${typeof option === "string" ? "" : `<img class="option-image" src="${option.image}" alt="第 ${questionIndex + 1} 題選項 ${String.fromCharCode(65 + optionIndex)} 圖片">`}
+                </span>
               </label>
             `).join("")}
           </div>
@@ -538,24 +581,29 @@
       `).join("");
     }
 
+    function getOptionText(question, optionIndex) {
+      const option = question.options[optionIndex];
+      return typeof option === "string" ? option : option.text;
+    }
+
     function renderResults(answers) {
       const correctCount = answers.filter((answer, index) => answer === questions[index].answer).length;
-      lastScore = correctCount * 10;
+      lastScore = correctCount * 25;
       document.getElementById("scoreValue").innerHTML = `${lastScore}<small>／100 分</small>`;
-      document.getElementById("resultMessage").textContent = lastScore >= 70
+      document.getElementById("resultMessage").textContent = lastScore >= 75
         ? "太棒了！你已經是麻雀觀察小達人，可以領取小禮物囉！"
         : "再多認識一點麻雀知識，就能獲得小禮物。看看解析再挑戰一次吧！";
 
       document.getElementById("reviewList").innerHTML = questions.map((question, index) => {
         const isCorrect = answers[index] === question.answer;
-        const yourAnswer = answers[index] === null ? "未作答" : question.options[answers[index]];
+        const yourAnswer = answers[index] === null ? "未作答" : getOptionText(question, answers[index]);
         return `
           <article class="review-item ${isCorrect ? "correct" : "incorrect"}">
             <div class="review-title">
-              <span>${index + 1}. ${question.text}</span>
-              <span class="review-status">${isCorrect ? "答對 +10 分" : "答錯 +0 分"}</span>
+              <span>${index + 1}. ${question.title}｜${question.prompt}</span>
+              <span class="review-status">${isCorrect ? "答對 +25 分" : "答錯 +0 分"}</span>
             </div>
-            <p class="review-answer">你的答案：${yourAnswer}｜正確答案：${question.options[question.answer]}</p>
+            <p class="review-answer">你的答案：${yourAnswer}｜正確答案：${getOptionText(question, question.answer)}</p>
             <p class="review-explanation">${question.explanation}</p>
           </article>
         `;
@@ -563,7 +611,7 @@
 
       const actions = document.getElementById("resultActions");
       actions.innerHTML = "";
-      if (lastScore >= 70) {
+      if (lastScore >= 75) {
         const giftButton = document.createElement("button");
         giftButton.className = "primary-button";
         giftButton.type = "button";
@@ -599,11 +647,34 @@
         return;
       }
       document.getElementById("quizError").textContent = "";
+      const nickname = document.getElementById("nicknameInput").value.trim();
+      if (!nickname) {
+        document.getElementById("quizError").textContent = "請先輸入暱稱。";
+        document.getElementById("nicknameInput").focus();
+        return;
+      }
       renderResults(answers);
+      recordQuizAttempt(nickname, answers);
     });
 
+    function recordQuizAttempt(nickname, answers) {
+      const status = document.getElementById("recordStatus");
+      status.textContent = "正在傳送作答記錄……";
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ nickname, answers })
+      }).then(() => {
+        status.textContent = "已送出記錄請求；請稍後確認試算表是否新增資料。";
+      }).catch(() => {
+        status.textContent = "作答結果已顯示，但記錄傳送失敗，請檢查網路並通知管理員。";
+      });
+    }
+
     function openGift() {
-      if (lastScore < 70) return;
+      if (lastScore < 75) return;
       const availableGifts = SPECIES_GIFTS.filter((gift) => gift.name.trim());
       const giftImage = document.getElementById("giftImage");
       const frame = document.getElementById("giftImageFrame");
