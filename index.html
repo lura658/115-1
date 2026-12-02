@@ -303,7 +303,7 @@
       color: #ffffff;
       background: #050505;
     }
-    .quiz-actions { display: flex; justify-content: center; margin-top: 24px; }
+    .quiz-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
     .form-error { min-height: 1.4em; margin: 12px 0 0; color: #ffffff; text-align: center; }
 
     .result-card { max-width: 850px; }
@@ -376,6 +376,8 @@
       .options { grid-template-columns: 1fr; gap: 9px; }
       .question { padding: 16px 13px; }
       .quiz-topline { align-items: flex-start; flex-direction: column; gap: 2px; }
+      .quiz-actions { flex-direction: column; }
+      .quiz-actions button { width: 100%; }
       .review-title { flex-direction: column; gap: 2px; }
       .result-actions { flex-direction: column; }
       .result-actions button { width: 100%; }
@@ -439,7 +441,10 @@
             autocomplete="nickname" placeholder="請輸入暱稱" required>
         </div>
         <p class="form-error" id="quizError" role="status" aria-live="polite"></p>
-        <div class="quiz-actions"><button class="primary-button" type="submit">送出作答</button></div>
+        <div class="quiz-actions">
+          <button class="secondary-button" type="button" data-go="arPage">← 返回 AR 頁</button>
+          <button class="primary-button" type="submit">送出作答</button>
+        </div>
       </form>
     </section>
 
